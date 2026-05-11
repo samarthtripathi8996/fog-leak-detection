@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_53e2b12728357321893598d630983500 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+</head>
+<body>
+    
+    
+<div style="position:fixed;bottom:30px;left:30px;z-index:9999;
+            background:white;padding:12px 16px;border-radius:8px;
+            box-shadow:2px 2px 8px rgba(0,0,0,0.3);font-family:Arial">
+  <b>Sensor Status</b><br>
+  <span style="color:#2ecc71">●</span> Normal<br>
+  <span style="color:#f39c12">●</span> Anomaly<br>
+  <span style="color:#e74c3c">●</span> Leak Detected
+</div>
+    
+<div style="position:fixed;top:10px;left:50%;transform:translateX(-50%);
+            z-index:9999;background:rgba(255,255,255,0.92);
+            padding:8px 20px;border-radius:6px;
+            box-shadow:1px 1px 6px rgba(0,0,0,0.25);font-family:Arial">
+  <b>💧 Smart Water Leak Detection Dashboard</b>
+</div>
+    
+    <div style="position:fixed;top:10px;right:10px;z-index:9999;
+                background:rgba(255,255,255,0.92);padding:10px 16px;
+                border-radius:8px;box-shadow:1px 1px 6px rgba(0,0,0,0.25);
+                font-family:Arial;font-size:13px">
+      <b>Alert Summary</b><br>
+      🔴 Leaks:    <b>38</b><br>
+      🟠 Anomalies: <b>962</b><br>
+      📊 Total:    <b>1000</b>
+    </div>
+    
+    
+            <div class="folium-map" id="map_53e2b12728357321893598d630983500" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_53e2b12728357321893598d630983500 = L.map(
+                "map_53e2b12728357321893598d630983500",
+                {
+                    center: [40.7128, -74.006],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 14,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_7766c74563d91c2d033c9d0bcc6616d3 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_7766c74563d91c2d033c9d0bcc6616d3.addTo(map_53e2b12728357321893598d630983500);
+        
+    
+            var tile_layer_b34b1a47b5e762fa531d8adba1abe414 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_d28ced4d2a32226904cfd2122b12ab30 = new L.Control.MiniMap(
+                tile_layer_b34b1a47b5e762fa531d8adba1abe414,
+                {
+  "position": "bottomright",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": false,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_53e2b12728357321893598d630983500.addControl(mini_map_d28ced4d2a32226904cfd2122b12ab30);
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_53e2b12728357321893598d630983500);
+        
+    
+            var feature_group_13ed8f07235bd4679fb322f062b46daa = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_3b0baa42762b8a125abbe1ab486ab01e = L.marker(
+                [40.7088, -74.01],
+                {
+}
+            ).addTo(feature_group_13ed8f07235bd4679fb322f062b46daa);
+        
+    
+            var icon_f63f18617122c1119c5cebb7848304c6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "tint",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d2a97159fe89f82c779bd4377ad4f122 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_4f95d5d6ab6fd49f3c4df41123b60612 = $(`<div id="html_4f95d5d6ab6fd49f3c4df41123b60612" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_test</h4>       <span style="background:#2ecc71;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         NORMAL       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>N/A m</td></tr>         <tr><td><b>Flow</b></td>    <td>N/A L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>N/A</td></tr>         <tr><td><b>AI Score</b></td><td>N/A</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">N/A</td></tr>       </table>     </div>     </div>`)[0];
+                popup_d2a97159fe89f82c779bd4377ad4f122.setContent(html_4f95d5d6ab6fd49f3c4df41123b60612);
+            
+        
+
+        marker_3b0baa42762b8a125abbe1ab486ab01e.bindPopup(popup_d2a97159fe89f82c779bd4377ad4f122)
+        ;
+
+        
+    
+    
+            marker_3b0baa42762b8a125abbe1ab486ab01e.bindTooltip(
+                `<div>
+                     node_test [NORMAL]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3b0baa42762b8a125abbe1ab486ab01e.setIcon(icon_f63f18617122c1119c5cebb7848304c6);
+            
+    
+            var marker_2a989fdbe81f127460978eb3098273c5 = L.marker(
+                [40.7128, -74.002],
+                {
+}
+            ).addTo(feature_group_13ed8f07235bd4679fb322f062b46daa);
+        
+    
+            var icon_7dc86def9dd3682878bab88e7d0dfcdc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "tint",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_991a1ce36212d0fd22672c85b6f46a15 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_e71f0dfa6a605651b0157b874e012b92 = $(`<div id="html_e71f0dfa6a605651b0157b874e012b92" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_J1</h4>       <span style="background:#2ecc71;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         NORMAL       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>N/A m</td></tr>         <tr><td><b>Flow</b></td>    <td>N/A L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>N/A</td></tr>         <tr><td><b>AI Score</b></td><td>N/A</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">N/A</td></tr>       </table>     </div>     </div>`)[0];
+                popup_991a1ce36212d0fd22672c85b6f46a15.setContent(html_e71f0dfa6a605651b0157b874e012b92);
+            
+        
+
+        marker_2a989fdbe81f127460978eb3098273c5.bindPopup(popup_991a1ce36212d0fd22672c85b6f46a15)
+        ;
+
+        
+    
+    
+            marker_2a989fdbe81f127460978eb3098273c5.bindTooltip(
+                `<div>
+                     node_J1 [NORMAL]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2a989fdbe81f127460978eb3098273c5.setIcon(icon_7dc86def9dd3682878bab88e7d0dfcdc);
+            
+    
+            var marker_74dffd93ff3ba21a919950eb72f7459f = L.marker(
+                [40.7128, -73.998],
+                {
+}
+            ).addTo(feature_group_13ed8f07235bd4679fb322f062b46daa);
+        
+    
+            var icon_a9a7c67ce9f860ad473b8021fe2404ca = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "tint",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5a518a6a640ec13fe4f8c8156aba716e = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_ea36fd81bc54be133fab1cb1c3075082 = $(`<div id="html_ea36fd81bc54be133fab1cb1c3075082" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_J2</h4>       <span style="background:#2ecc71;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         NORMAL       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>N/A m</td></tr>         <tr><td><b>Flow</b></td>    <td>N/A L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>N/A</td></tr>         <tr><td><b>AI Score</b></td><td>N/A</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">N/A</td></tr>       </table>     </div>     </div>`)[0];
+                popup_5a518a6a640ec13fe4f8c8156aba716e.setContent(html_ea36fd81bc54be133fab1cb1c3075082);
+            
+        
+
+        marker_74dffd93ff3ba21a919950eb72f7459f.bindPopup(popup_5a518a6a640ec13fe4f8c8156aba716e)
+        ;
+
+        
+    
+    
+            marker_74dffd93ff3ba21a919950eb72f7459f.bindTooltip(
+                `<div>
+                     node_J2 [NORMAL]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_74dffd93ff3ba21a919950eb72f7459f.setIcon(icon_a9a7c67ce9f860ad473b8021fe2404ca);
+            
+    
+            var marker_8b8c405368c97629b6dd3b5e4fa4b609 = L.marker(
+                [40.7168, -74.01],
+                {
+}
+            ).addTo(feature_group_13ed8f07235bd4679fb322f062b46daa);
+        
+    
+            var icon_d86913dd3c554d3418c2518c7571345b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "tint",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f959aced589a131d7272acda0afa7b95 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_fcab901b0d75f65d87fb147347830ecd = $(`<div id="html_fcab901b0d75f65d87fb147347830ecd" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_J3</h4>       <span style="background:#2ecc71;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         NORMAL       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>N/A m</td></tr>         <tr><td><b>Flow</b></td>    <td>N/A L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>N/A</td></tr>         <tr><td><b>AI Score</b></td><td>N/A</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">N/A</td></tr>       </table>     </div>     </div>`)[0];
+                popup_f959aced589a131d7272acda0afa7b95.setContent(html_fcab901b0d75f65d87fb147347830ecd);
+            
+        
+
+        marker_8b8c405368c97629b6dd3b5e4fa4b609.bindPopup(popup_f959aced589a131d7272acda0afa7b95)
+        ;
+
+        
+    
+    
+            marker_8b8c405368c97629b6dd3b5e4fa4b609.bindTooltip(
+                `<div>
+                     node_J3 [NORMAL]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8b8c405368c97629b6dd3b5e4fa4b609.setIcon(icon_d86913dd3c554d3418c2518c7571345b);
+            
+    
+            var marker_8b4af61416f9ab109e633e8b9441c33e = L.marker(
+                [40.7168, -74.006],
+                {
+}
+            ).addTo(feature_group_13ed8f07235bd4679fb322f062b46daa);
+        
+    
+            var icon_ef4f00a688e7dff66554b42567ae3071 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "tint",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f50c1502d66e3665fab0ef71c2aa70d7 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_32a5cd175a9d65750560a9ed778f95b8 = $(`<div id="html_32a5cd175a9d65750560a9ed778f95b8" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_J4</h4>       <span style="background:#2ecc71;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         NORMAL       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>N/A m</td></tr>         <tr><td><b>Flow</b></td>    <td>N/A L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>N/A</td></tr>         <tr><td><b>AI Score</b></td><td>N/A</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">N/A</td></tr>       </table>     </div>     </div>`)[0];
+                popup_f50c1502d66e3665fab0ef71c2aa70d7.setContent(html_32a5cd175a9d65750560a9ed778f95b8);
+            
+        
+
+        marker_8b4af61416f9ab109e633e8b9441c33e.bindPopup(popup_f50c1502d66e3665fab0ef71c2aa70d7)
+        ;
+
+        
+    
+    
+            marker_8b4af61416f9ab109e633e8b9441c33e.bindTooltip(
+                `<div>
+                     node_J4 [NORMAL]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8b4af61416f9ab109e633e8b9441c33e.setIcon(icon_ef4f00a688e7dff66554b42567ae3071);
+            
+    
+            var marker_10d88b2cde8bfb5a20c136b5e6784e9e = L.marker(
+                [40.7168, -74.002],
+                {
+}
+            ).addTo(feature_group_13ed8f07235bd4679fb322f062b46daa);
+        
+    
+            var icon_16b8f47bd178591d2993af974cb2b765 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "tint",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f8bffb6246dc5848d76f1b99a4ec29b3 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_9a86df9cf6bf9808ae403bb1fcc18b6a = $(`<div id="html_9a86df9cf6bf9808ae403bb1fcc18b6a" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_J5</h4>       <span style="background:#2ecc71;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         NORMAL       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>N/A m</td></tr>         <tr><td><b>Flow</b></td>    <td>N/A L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>N/A</td></tr>         <tr><td><b>AI Score</b></td><td>N/A</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">N/A</td></tr>       </table>     </div>     </div>`)[0];
+                popup_f8bffb6246dc5848d76f1b99a4ec29b3.setContent(html_9a86df9cf6bf9808ae403bb1fcc18b6a);
+            
+        
+
+        marker_10d88b2cde8bfb5a20c136b5e6784e9e.bindPopup(popup_f8bffb6246dc5848d76f1b99a4ec29b3)
+        ;
+
+        
+    
+    
+            marker_10d88b2cde8bfb5a20c136b5e6784e9e.bindTooltip(
+                `<div>
+                     node_J5 [NORMAL]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_10d88b2cde8bfb5a20c136b5e6784e9e.setIcon(icon_16b8f47bd178591d2993af974cb2b765);
+            
+    
+            var marker_bf855a8c18d3f694cf27e18adbfdf64a = L.marker(
+                [40.7168, -73.998],
+                {
+}
+            ).addTo(feature_group_13ed8f07235bd4679fb322f062b46daa);
+        
+    
+            var icon_7950f6b5183c14be51f275e10242342a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "tint",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_638cd728480e1d84c962e0b00b0d46d5 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_e0f54791fba7335b897e2e114d1bcb99 = $(`<div id="html_e0f54791fba7335b897e2e114d1bcb99" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_R1</h4>       <span style="background:#2ecc71;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         NORMAL       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>N/A m</td></tr>         <tr><td><b>Flow</b></td>    <td>N/A L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>N/A</td></tr>         <tr><td><b>AI Score</b></td><td>N/A</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">N/A</td></tr>       </table>     </div>     </div>`)[0];
+                popup_638cd728480e1d84c962e0b00b0d46d5.setContent(html_e0f54791fba7335b897e2e114d1bcb99);
+            
+        
+
+        marker_bf855a8c18d3f694cf27e18adbfdf64a.bindPopup(popup_638cd728480e1d84c962e0b00b0d46d5)
+        ;
+
+        
+    
+    
+            marker_bf855a8c18d3f694cf27e18adbfdf64a.bindTooltip(
+                `<div>
+                     node_R1 [NORMAL]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bf855a8c18d3f694cf27e18adbfdf64a.setIcon(icon_7950f6b5183c14be51f275e10242342a);
+            
+    
+            feature_group_13ed8f07235bd4679fb322f062b46daa.addTo(map_53e2b12728357321893598d630983500);
+        
+    
+            var feature_group_89341c531aacdc424e72329ecb0b9b7b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_5e8305de2d983e3d50cb40da8ccb961e = L.marker(
+                [40.7088, -74.002],
+                {
+}
+            ).addTo(feature_group_89341c531aacdc424e72329ecb0b9b7b);
+        
+    
+            var icon_23e047426eb4c94efe88684d2756596f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "exclamation-triangle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_afaf188543676553d73d0a352362811b = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_f120d4719047b488173842d1dde6e77e = $(`<div id="html_f120d4719047b488173842d1dde6e77e" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_101</h4>       <span style="background:#f39c12;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         ANOMALY       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>31.2 m</td></tr>         <tr><td><b>Flow</b></td>    <td>18.19 L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>1.64</td></tr>         <tr><td><b>AI Score</b></td><td>-0.0508</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">2026-03-10 13:45:39</td></tr>       </table>     </div>     </div>`)[0];
+                popup_afaf188543676553d73d0a352362811b.setContent(html_f120d4719047b488173842d1dde6e77e);
+            
+        
+
+        marker_5e8305de2d983e3d50cb40da8ccb961e.bindPopup(popup_afaf188543676553d73d0a352362811b)
+        ;
+
+        
+    
+    
+            marker_5e8305de2d983e3d50cb40da8ccb961e.bindTooltip(
+                `<div>
+                     node_101 [ANOMALY]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5e8305de2d983e3d50cb40da8ccb961e.setIcon(icon_23e047426eb4c94efe88684d2756596f);
+            
+    
+            var marker_146cbd44053d2c44235c86638cdcb785 = L.marker(
+                [40.7128, -74.01],
+                {
+}
+            ).addTo(feature_group_89341c531aacdc424e72329ecb0b9b7b);
+        
+    
+            var icon_15f2ce9022e6cf388f899be56a935e20 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "exclamation-triangle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1fbb161afecfbcea447853ee4e3ca01a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_9b0195e41f97140b44aa636640416e8d = $(`<div id="html_9b0195e41f97140b44aa636640416e8d" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_103</h4>       <span style="background:#f39c12;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         ANOMALY       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>34.49 m</td></tr>         <tr><td><b>Flow</b></td>    <td>20.51 L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>1.33</td></tr>         <tr><td><b>AI Score</b></td><td>-0.0072</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">2026-03-10 13:45:33</td></tr>       </table>     </div>     </div>`)[0];
+                popup_1fbb161afecfbcea447853ee4e3ca01a.setContent(html_9b0195e41f97140b44aa636640416e8d);
+            
+        
+
+        marker_146cbd44053d2c44235c86638cdcb785.bindPopup(popup_1fbb161afecfbcea447853ee4e3ca01a)
+        ;
+
+        
+    
+    
+            marker_146cbd44053d2c44235c86638cdcb785.bindTooltip(
+                `<div>
+                     node_103 [ANOMALY]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_146cbd44053d2c44235c86638cdcb785.setIcon(icon_15f2ce9022e6cf388f899be56a935e20);
+            
+    
+            var marker_07caebf1b0f6355b0d280f497531af73 = L.marker(
+                [40.7128, -74.006],
+                {
+}
+            ).addTo(feature_group_89341c531aacdc424e72329ecb0b9b7b);
+        
+    
+            var icon_1efa39099f69f69a9b3ba046b0165956 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "exclamation-triangle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1bcc588369a5560e793723bd34f1020c = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c38ec6ff9c3f426231b815bcb75342b8 = $(`<div id="html_c38ec6ff9c3f426231b815bcb75342b8" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_104</h4>       <span style="background:#f39c12;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         ANOMALY       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>25.92 m</td></tr>         <tr><td><b>Flow</b></td>    <td>25.76 L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>2.61</td></tr>         <tr><td><b>AI Score</b></td><td>-0.0043</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">2026-03-10 13:45:35</td></tr>       </table>     </div>     </div>`)[0];
+                popup_1bcc588369a5560e793723bd34f1020c.setContent(html_c38ec6ff9c3f426231b815bcb75342b8);
+            
+        
+
+        marker_07caebf1b0f6355b0d280f497531af73.bindPopup(popup_1bcc588369a5560e793723bd34f1020c)
+        ;
+
+        
+    
+    
+            marker_07caebf1b0f6355b0d280f497531af73.bindTooltip(
+                `<div>
+                     node_104 [ANOMALY]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_07caebf1b0f6355b0d280f497531af73.setIcon(icon_1efa39099f69f69a9b3ba046b0165956);
+            
+    
+            var marker_e3588b65decd983093b16aa829dc9747 = L.marker(
+                [40.7208, -74.01],
+                {
+}
+            ).addTo(feature_group_89341c531aacdc424e72329ecb0b9b7b);
+        
+    
+            var icon_1dd3858e24177ee01f85556c7688e0e1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "exclamation-triangle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_76654a5cb8bcd80c7069d78ccd34ace8 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_369bc3a8645bc88ae06bd1bf53c10986 = $(`<div id="html_369bc3a8645bc88ae06bd1bf53c10986" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_105</h4>       <span style="background:#f39c12;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         ANOMALY       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>27.51 m</td></tr>         <tr><td><b>Flow</b></td>    <td>21.64 L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>1.22</td></tr>         <tr><td><b>AI Score</b></td><td>-0.0023</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">2026-03-10 13:45:31</td></tr>       </table>     </div>     </div>`)[0];
+                popup_76654a5cb8bcd80c7069d78ccd34ace8.setContent(html_369bc3a8645bc88ae06bd1bf53c10986);
+            
+        
+
+        marker_e3588b65decd983093b16aa829dc9747.bindPopup(popup_76654a5cb8bcd80c7069d78ccd34ace8)
+        ;
+
+        
+    
+    
+            marker_e3588b65decd983093b16aa829dc9747.bindTooltip(
+                `<div>
+                     node_105 [ANOMALY]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e3588b65decd983093b16aa829dc9747.setIcon(icon_1dd3858e24177ee01f85556c7688e0e1);
+            
+    
+            var marker_af1269764b59f4f0b21ccd524f249176 = L.marker(
+                [40.7208, -74.006],
+                {
+}
+            ).addTo(feature_group_89341c531aacdc424e72329ecb0b9b7b);
+        
+    
+            var icon_9ce83a986d49a66bad014ec8b88325d6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "exclamation-triangle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1abae95d77ddc599b3afae2b7a458c51 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_9b65ddc0fe9f929ff384080663e0a899 = $(`<div id="html_9b65ddc0fe9f929ff384080663e0a899" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_106</h4>       <span style="background:#f39c12;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         ANOMALY       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>13.57 m</td></tr>         <tr><td><b>Flow</b></td>    <td>33.15 L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>5.87</td></tr>         <tr><td><b>AI Score</b></td><td>-0.0858</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">2026-03-10 13:45:44</td></tr>       </table>     </div>     </div>`)[0];
+                popup_1abae95d77ddc599b3afae2b7a458c51.setContent(html_9b65ddc0fe9f929ff384080663e0a899);
+            
+        
+
+        marker_af1269764b59f4f0b21ccd524f249176.bindPopup(popup_1abae95d77ddc599b3afae2b7a458c51)
+        ;
+
+        
+    
+    
+            marker_af1269764b59f4f0b21ccd524f249176.bindTooltip(
+                `<div>
+                     node_106 [ANOMALY]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_af1269764b59f4f0b21ccd524f249176.setIcon(icon_9ce83a986d49a66bad014ec8b88325d6);
+            
+    
+            var marker_83b6a9806b3eb3c91f3c72742f0b41ce = L.marker(
+                [40.7208, -74.002],
+                {
+}
+            ).addTo(feature_group_89341c531aacdc424e72329ecb0b9b7b);
+        
+    
+            var icon_a05b3ab9b4790136744fc3d0c223463e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "exclamation-triangle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9f2e505552eaeab05549e8c459f7d766 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_67d10c4810588e08cb1b4e536e79c2c6 = $(`<div id="html_67d10c4810588e08cb1b4e536e79c2c6" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_107</h4>       <span style="background:#f39c12;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         ANOMALY       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>27.72 m</td></tr>         <tr><td><b>Flow</b></td>    <td>21.94 L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>3.86</td></tr>         <tr><td><b>AI Score</b></td><td>-0.0105</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">2026-03-10 13:45:44</td></tr>       </table>     </div>     </div>`)[0];
+                popup_9f2e505552eaeab05549e8c459f7d766.setContent(html_67d10c4810588e08cb1b4e536e79c2c6);
+            
+        
+
+        marker_83b6a9806b3eb3c91f3c72742f0b41ce.bindPopup(popup_9f2e505552eaeab05549e8c459f7d766)
+        ;
+
+        
+    
+    
+            marker_83b6a9806b3eb3c91f3c72742f0b41ce.bindTooltip(
+                `<div>
+                     node_107 [ANOMALY]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_83b6a9806b3eb3c91f3c72742f0b41ce.setIcon(icon_a05b3ab9b4790136744fc3d0c223463e);
+            
+    
+            var marker_e3ee6dceb42f91cb3c5a5baa7ac0daca = L.marker(
+                [40.7208, -73.998],
+                {
+}
+            ).addTo(feature_group_89341c531aacdc424e72329ecb0b9b7b);
+        
+    
+            var icon_151aaea63ed678e6158042cb3aa6d7b0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "exclamation-triangle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d9a05afbaf2dde4df7df6398fff3921f = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c453a00b2a9a42e7e6e9041832e97438 = $(`<div id="html_c453a00b2a9a42e7e6e9041832e97438" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_108</h4>       <span style="background:#f39c12;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         ANOMALY       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>21.63 m</td></tr>         <tr><td><b>Flow</b></td>    <td>20.33 L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>2.99</td></tr>         <tr><td><b>AI Score</b></td><td>-0.0101</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">2026-03-10 13:45:40</td></tr>       </table>     </div>     </div>`)[0];
+                popup_d9a05afbaf2dde4df7df6398fff3921f.setContent(html_c453a00b2a9a42e7e6e9041832e97438);
+            
+        
+
+        marker_e3ee6dceb42f91cb3c5a5baa7ac0daca.bindPopup(popup_d9a05afbaf2dde4df7df6398fff3921f)
+        ;
+
+        
+    
+    
+            marker_e3ee6dceb42f91cb3c5a5baa7ac0daca.bindTooltip(
+                `<div>
+                     node_108 [ANOMALY]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e3ee6dceb42f91cb3c5a5baa7ac0daca.setIcon(icon_151aaea63ed678e6158042cb3aa6d7b0);
+            
+    
+            var marker_040ca64d11b9016e63a963dbb00ef238 = L.marker(
+                [40.7248, -74.01],
+                {
+}
+            ).addTo(feature_group_89341c531aacdc424e72329ecb0b9b7b);
+        
+    
+            var icon_649777e1ad9d67d7a1d950209c7c569b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "exclamation-triangle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6e3d0e7a5ae337b293323820bc02996d = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_fa23cd6fb835be2781bb443c25488d67 = $(`<div id="html_fa23cd6fb835be2781bb443c25488d67" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_109</h4>       <span style="background:#f39c12;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         ANOMALY       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>23.43 m</td></tr>         <tr><td><b>Flow</b></td>    <td>25.94 L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>3.77</td></tr>         <tr><td><b>AI Score</b></td><td>-0.0033</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">2026-03-10 13:45:44</td></tr>       </table>     </div>     </div>`)[0];
+                popup_6e3d0e7a5ae337b293323820bc02996d.setContent(html_fa23cd6fb835be2781bb443c25488d67);
+            
+        
+
+        marker_040ca64d11b9016e63a963dbb00ef238.bindPopup(popup_6e3d0e7a5ae337b293323820bc02996d)
+        ;
+
+        
+    
+    
+            marker_040ca64d11b9016e63a963dbb00ef238.bindTooltip(
+                `<div>
+                     node_109 [ANOMALY]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_040ca64d11b9016e63a963dbb00ef238.setIcon(icon_649777e1ad9d67d7a1d950209c7c569b);
+            
+    
+            feature_group_89341c531aacdc424e72329ecb0b9b7b.addTo(map_53e2b12728357321893598d630983500);
+        
+    
+            var feature_group_d1584f7f827c5f59eb227a1fbb79d081 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_7e485c777732d1ff35049c836d9dc00d = L.marker(
+                [40.7088, -74.006],
+                {
+}
+            ).addTo(feature_group_d1584f7f827c5f59eb227a1fbb79d081);
+        
+    
+            var icon_213a3592a62b2f563241de07bebbdba5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "fire",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_38c3e9ef7c5adc02c5c670b48414a7f7 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_35ff1960222d01d367331e9ecb397976 = $(`<div id="html_35ff1960222d01d367331e9ecb397976" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_100</h4>       <span style="background:#e74c3c;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         LEAK       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>29.28 m</td></tr>         <tr><td><b>Flow</b></td>    <td>21.8 L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>1.52</td></tr>         <tr><td><b>AI Score</b></td><td>-0.0509</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">2026-03-10 13:45:12</td></tr>       </table>     </div>     </div>`)[0];
+                popup_38c3e9ef7c5adc02c5c670b48414a7f7.setContent(html_35ff1960222d01d367331e9ecb397976);
+            
+        
+
+        marker_7e485c777732d1ff35049c836d9dc00d.bindPopup(popup_38c3e9ef7c5adc02c5c670b48414a7f7)
+        ;
+
+        
+    
+    
+            marker_7e485c777732d1ff35049c836d9dc00d.bindTooltip(
+                `<div>
+                     node_100 [LEAK]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7e485c777732d1ff35049c836d9dc00d.setIcon(icon_213a3592a62b2f563241de07bebbdba5);
+            
+    
+            var marker_c1d31a81cb51cc7e0bca63c335ad253e = L.marker(
+                [40.7088, -73.998],
+                {
+}
+            ).addTo(feature_group_d1584f7f827c5f59eb227a1fbb79d081);
+        
+    
+            var icon_366eeedc2a91f3b088bed8bd893f8ea6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "fire",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7186149c706ee09047c8e9ba8565b8ce = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_1983fd561f1942da7d2c22ef1116f7e2 = $(`<div id="html_1983fd561f1942da7d2c22ef1116f7e2" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_102</h4>       <span style="background:#e74c3c;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         LEAK       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>28.48 m</td></tr>         <tr><td><b>Flow</b></td>    <td>17.2 L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>1.69</td></tr>         <tr><td><b>AI Score</b></td><td>-0.0071</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">2026-03-10 13:45:23</td></tr>       </table>     </div>     </div>`)[0];
+                popup_7186149c706ee09047c8e9ba8565b8ce.setContent(html_1983fd561f1942da7d2c22ef1116f7e2);
+            
+        
+
+        marker_c1d31a81cb51cc7e0bca63c335ad253e.bindPopup(popup_7186149c706ee09047c8e9ba8565b8ce)
+        ;
+
+        
+    
+    
+            marker_c1d31a81cb51cc7e0bca63c335ad253e.bindTooltip(
+                `<div>
+                     node_102 [LEAK]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c1d31a81cb51cc7e0bca63c335ad253e.setIcon(icon_366eeedc2a91f3b088bed8bd893f8ea6);
+            
+    
+            var marker_3419c60eda04b2c3b14570c38ba3125b = L.marker(
+                [40.7248, -74.006],
+                {
+}
+            ).addTo(feature_group_d1584f7f827c5f59eb227a1fbb79d081);
+        
+    
+            var icon_62938e90f6d6841f89a15fe217fb5f71 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "fire",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d4a683a765a2e61684d2f9d1a881d9e6 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_2ed690eef8bbc3a42ec700347cc81c99 = $(`<div id="html_2ed690eef8bbc3a42ec700347cc81c99" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_110</h4>       <span style="background:#e74c3c;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         LEAK       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>19.18 m</td></tr>         <tr><td><b>Flow</b></td>    <td>27.97 L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>3.74</td></tr>         <tr><td><b>AI Score</b></td><td>-0.0102</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">2026-03-10 13:45:44</td></tr>       </table>     </div>     </div>`)[0];
+                popup_d4a683a765a2e61684d2f9d1a881d9e6.setContent(html_2ed690eef8bbc3a42ec700347cc81c99);
+            
+        
+
+        marker_3419c60eda04b2c3b14570c38ba3125b.bindPopup(popup_d4a683a765a2e61684d2f9d1a881d9e6)
+        ;
+
+        
+    
+    
+            marker_3419c60eda04b2c3b14570c38ba3125b.bindTooltip(
+                `<div>
+                     node_110 [LEAK]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3419c60eda04b2c3b14570c38ba3125b.setIcon(icon_62938e90f6d6841f89a15fe217fb5f71);
+            
+    
+            var marker_4a3986721a875cdfa43bb5ce3527d009 = L.marker(
+                [40.7248, -74.002],
+                {
+}
+            ).addTo(feature_group_d1584f7f827c5f59eb227a1fbb79d081);
+        
+    
+            var icon_30d5a03273c9839e308aafe3778b5ce4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "fire",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f5d13526871261241c72c8bec74cba5d = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_3f4fd4e876f9cfba03aaabae602800ee = $(`<div id="html_3f4fd4e876f9cfba03aaabae602800ee" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Arial,sans-serif;min-width:220px">       <h4 style="margin:0 0 8px">📡 node_111</h4>       <span style="background:#e74c3c;color:#fff;                    padding:2px 8px;border-radius:4px;font-size:12px">         LEAK       </span>       <table style="margin-top:8px;border-collapse:collapse;width:100%">         <tr><td><b>Pressure</b></td><td>12.84 m</td></tr>         <tr><td><b>Flow</b></td>    <td>36.11 L/s</td></tr>         <tr><td><b>Acoustic</b></td><td>6.89</td></tr>         <tr><td><b>AI Score</b></td><td>-0.101</td></tr>         <tr><td><b>Time</b></td>    <td style="font-size:11px">2026-03-10 13:45:42</td></tr>       </table>     </div>     </div>`)[0];
+                popup_f5d13526871261241c72c8bec74cba5d.setContent(html_3f4fd4e876f9cfba03aaabae602800ee);
+            
+        
+
+        marker_4a3986721a875cdfa43bb5ce3527d009.bindPopup(popup_f5d13526871261241c72c8bec74cba5d)
+        ;
+
+        
+    
+    
+            marker_4a3986721a875cdfa43bb5ce3527d009.bindTooltip(
+                `<div>
+                     node_111 [LEAK]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4a3986721a875cdfa43bb5ce3527d009.setIcon(icon_30d5a03273c9839e308aafe3778b5ce4);
+            
+    
+            feature_group_d1584f7f827c5f59eb227a1fbb79d081.addTo(map_53e2b12728357321893598d630983500);
+        
+    
+            var layer_control_bbfbbffdc975405a1aa4658e47b0aca2_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_7766c74563d91c2d033c9d0bcc6616d3,
+                },
+                overlays :  {
+                    "Normal Sensors" : feature_group_13ed8f07235bd4679fb322f062b46daa,
+                    "Anomaly Sensors" : feature_group_89341c531aacdc424e72329ecb0b9b7b,
+                    "Leak Detected" : feature_group_d1584f7f827c5f59eb227a1fbb79d081,
+                },
+            };
+            let layer_control_bbfbbffdc975405a1aa4658e47b0aca2 = L.control.layers(
+                layer_control_bbfbbffdc975405a1aa4658e47b0aca2_layers.base_layers,
+                layer_control_bbfbbffdc975405a1aa4658e47b0aca2_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_53e2b12728357321893598d630983500);
+
+        
+</script>
+</html>

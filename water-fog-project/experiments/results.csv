@@ -1,0 +1,11 @@
+experiment,scenario,param,avg_latency_ms,min_latency_ms,max_latency_ms,avg_hops,throughput_mps,alert_count,congestion_pct,notes
+1_processing_tiers,A_cloud_only,full_path,201.99,180.92,221.04,3.0,4.95,200,20.0,"All processing at cloud; maximum latency, maximum hops"
+1_processing_tiers,B_fog_processing,iot_to_fog,51.15,45.93,56.1,2.0,19.55,200,4.0,Processing at fog node; balanced latency and resource usage
+1_processing_tiers,C_edge_processing,iot_to_edge,10.93,9.91,12.09,1.0,91.49,200,10.0,"Processing at edge; lowest latency, limited compute capacity"
+2_sensor_scaling,n_sensors_10,10,198.02,187.66,214.85,3.0,5.1,10,16.7,"3 edge nodes, 15 total nodes"
+2_sensor_scaling,n_sensors_50,50,202.02,183.16,218.05,3.0,4.9,50,15.6,"16 edge nodes, 68 total nodes"
+2_sensor_scaling,n_sensors_100,100,201.3,182.42,220.47,3.0,5.0,100,15.2,"33 edge nodes, 135 total nodes"
+3_simultaneous_leaks,1_leaks,1,0.616,0.493,0.74,3.0,618.7,1,20.0,"1 leaks injected, 1 confirmed by engine"
+3_simultaneous_leaks,3_leaks,3,0.663,1.592,2.388,3.0,1003.3,3,60.0,"3 leaks injected, 3 confirmed by engine"
+3_simultaneous_leaks,5_leaks,5,0.483,1.933,2.9,3.0,1463.4,5,100.0,"5 leaks injected, 5 confirmed by engine"
+3_simultaneous_leaks,10_leaks,10,0.516,4.132,6.197,3.0,1622.2,10,100.0,"10 leaks injected, 10 confirmed by engine"
